@@ -1,0 +1,1154 @@
+:root {
+  --bg: #090a0f;
+  --bg-soft: #10131d;
+  --surface: rgba(21, 24, 34, 0.65);
+  --text: #f4f2ee;
+  --muted: #bab8c3;
+  --gold: #b7935f;
+  --gold-bright: #d9be8f;
+  --line: rgba(255, 255, 255, 0.12);
+  --shell: min(1180px, calc(100% - 2.5rem));
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background: radial-gradient(circle at 80% 0%, #1a1620 0%, #0a0b10 45%, #090a0f 100%);
+  color: var(--text);
+  line-height: 1.65;
+}
+
+body.has-intro-lock {
+  overflow: hidden;
+}
+
+.intro-door {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  background: #08090d;
+}
+
+.intro-door::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(183, 147, 95, 0.18), transparent 55%);
+  opacity: 0.7;
+}
+
+.intro-door__panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background:
+    radial-gradient(circle at center, rgba(183, 147, 95, 0.12), transparent 62%),
+    linear-gradient(135deg, #0e111a, #090a0f 58%);
+  border-color: rgba(183, 147, 95, 0.22);
+  border-style: solid;
+  transition: transform 1.15s cubic-bezier(0.22, 0.8, 0.18, 1);
+}
+
+.intro-door__panel--left {
+  left: 0;
+  border-width: 0 1px 0 0;
+}
+
+.intro-door__panel--right {
+  right: 0;
+  border-width: 0 0 0 1px;
+}
+
+.intro-door__center {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  border: 1px solid rgba(183, 147, 95, 0.5);
+  background: rgba(10, 11, 16, 0.72);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+  transition: opacity 0.35s ease;
+}
+
+.intro-door__center img {
+  max-width: 58px;
+  max-height: 58px;
+}
+
+.intro-door__particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.intro-door__particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(217, 190, 143, 0.9);
+  box-shadow: 0 0 10px rgba(217, 190, 143, 0.75);
+  animation: introSpark linear infinite;
+}
+
+.intro-door.is-opening .intro-door__panel--left {
+  transform: translateX(-102%);
+}
+
+.intro-door.is-opening .intro-door__panel--right {
+  transform: translateX(102%);
+}
+
+.intro-door.is-opening .intro-door__center {
+  opacity: 0;
+}
+
+.intro-door.is-opening .intro-door__particles {
+  opacity: 0;
+  transition: opacity 0.55s ease;
+}
+
+.intro-door.is-hidden {
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+@keyframes introSpark {
+  0% {
+    transform: translateY(8px) scale(0.65);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(-26px) scale(1.1);
+    opacity: 0;
+  }
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.shell {
+  width: var(--shell);
+  margin-inline: auto;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(10, 12, 18, 0.72);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav {
+  min-height: 86px;
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.brand-mark {
+  width: 44px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(183, 147, 95, 0.5);
+  color: var(--gold-bright);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.5rem;
+}
+
+.brand-logo {
+  width: auto;
+  height: 56px;
+  max-width: 180px;
+  object-fit: contain;
+  border-radius: 0;
+  border: 0;
+  background: transparent;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.35rem;
+  letter-spacing: 0.05em;
+}
+
+.brand-subtitle {
+  font-size: 0.77rem;
+  color: var(--muted);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0;
+  margin: 0;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(183, 147, 95, 0.2);
+  border-radius: 999px;
+  padding: 0.28rem;
+}
+
+.nav-links a {
+  color: rgba(244, 242, 238, 0.9);
+  text-decoration: none;
+  opacity: 1;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.02rem;
+  letter-spacing: 0.01em;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  position: relative;
+  transition: color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+}
+
+.nav-links a:hover {
+  color: var(--gold-bright);
+  background: rgba(183, 147, 95, 0.12);
+  transform: translateY(-1px);
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: 0.22rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(217, 190, 143, 0.95), transparent);
+  opacity: 0;
+  transform: scaleX(0.65);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.nav-links a:hover::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.lang-switch {
+  display: inline-flex;
+  gap: 0.25rem;
+  padding: 0.24rem;
+  border: 1px solid rgba(183, 147, 95, 0.25);
+  border-radius: 999px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.015));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+}
+
+.lang-btn {
+  border: 0;
+  background: transparent;
+  color: rgba(244, 242, 238, 0.78);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 0.38rem 0.62rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.24s ease, color 0.24s ease, transform 0.24s ease;
+}
+
+.lang-btn:hover {
+  color: var(--gold-bright);
+  background: rgba(183, 147, 95, 0.1);
+  transform: translateY(-1px);
+}
+
+.lang-btn.active {
+  background: linear-gradient(135deg, rgba(168, 129, 78, 0.28), rgba(219, 194, 145, 0.18));
+  color: var(--gold-bright);
+  box-shadow: 0 0 0 1px rgba(183, 147, 95, 0.35) inset;
+}
+
+.nav-toggle {
+  display: none;
+}
+
+.hero {
+  min-height: 88vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-bg,
+.hero-gradient {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-bg {
+  background: url("file:///C:/Users/HP-PC/.cursor/projects/c-Users-HP-PC-Desktop-TREVISIO-HOTEL/assets/c__Users_HP-PC_AppData_Roaming_Cursor_User_workspaceStorage_15ea4e1d8bfad8db7f10223c3a69cf54_images_home-bg-115b3128-56b7-495f-a107-9b96b35c1b7b.png") center/cover no-repeat;
+  transform: scale(1.04);
+}
+
+.hero-gradient {
+  background:
+    linear-gradient(100deg, rgba(8, 9, 12, 0.85) 15%, rgba(8, 9, 12, 0.52) 58%, rgba(8, 9, 12, 0.88) 100%),
+    radial-gradient(circle at 15% 30%, rgba(183, 147, 95, 0.22), transparent 40%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1200px;
+  padding-block: 5rem 4rem;
+  text-align: center;
+}
+
+.eyebrow {
+  color: var(--gold-bright);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.76rem;
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Cormorant Garamond", serif;
+  line-height: 1.1;
+  margin-block: 0.45rem 1rem;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 5.3vw, 4.6rem);
+  max-width: none;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+h3 {
+  font-size: clamp(1.45rem, 2vw, 2rem);
+}
+
+.hero p {
+  font-size: 0.98rem;
+  color: #f4f2ef;
+  max-width: none;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-top: 0.35rem;
+}
+
+.hero .eyebrow {
+  display: none;
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 1.25rem;
+}
+
+.hero-actions {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.btn {
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 0.8rem 1.25rem;
+  font-weight: 600;
+  font-size: 0.93rem;
+  border: 1px solid transparent;
+  transition: transform 0.25s ease, filter 0.25s ease, border-color 0.25s ease;
+}
+
+button.btn {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-gold {
+  color: #16120b;
+  background: linear-gradient(135deg, #a8814e, #dbc291);
+}
+
+.btn-ghost {
+  color: var(--text);
+  border-color: var(--line);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.section {
+  padding-block: 6rem 1rem;
+}
+
+.section-head {
+  max-width: 720px;
+  margin-bottom: 2rem;
+}
+
+
+.feature-grid,
+.pricing-layout {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.pricing-layout {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.glass-card,
+.pricing-card,
+.contact-panel {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(6px);
+  border-radius: 18px;
+  padding: 1.25rem 1.2rem;
+}
+
+.hotel-story-grid {
+  gap: 1.1rem;
+}
+
+.hotel-story-card {
+  background:
+    radial-gradient(circle at 10% 0%, rgba(183, 147, 95, 0.1), transparent 42%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.014));
+  border: 1px solid rgba(183, 147, 95, 0.25);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
+  padding: 1.15rem 1.2rem;
+  border-radius: 18px;
+}
+
+.hotel-story-title {
+  display: none;
+}
+
+.hotel-story-card p {
+  margin: 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.5rem;
+  line-height: 1.52;
+  color: rgba(242, 236, 225, 0.92);
+  text-wrap: pretty;
+}
+
+.hotel-story-left p {
+  font-style: italic;
+}
+
+.hotel-story-right p {
+  font-style: normal;
+}
+
+.hotel-story-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(217, 190, 143, 0.4);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.24);
+}
+
+.rooms-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.room-tile {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #11141e;
+}
+
+.room-tile img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.room-content {
+  padding: 1rem;
+}
+
+.room-price {
+  color: var(--gold-bright);
+  font-weight: 600;
+}
+
+.room-link {
+  display: block;
+}
+
+.room-link-title {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.room-link-title:hover {
+  color: var(--gold-bright);
+}
+
+.gallery-grid {
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.gallery-item {
+  border: 0;
+  padding: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: zoom-in;
+  background: #0f121a;
+  min-height: 170px;
+}
+
+.gallery-item:nth-child(1),
+.gallery-item:nth-child(4) {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.06);
+}
+
+.pricing-card ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.05rem;
+}
+
+.small-note {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.contact-panel {
+  max-width: 720px;
+}
+
+.contact-name {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.7rem;
+  margin: 0.2rem 0 0.5rem;
+}
+
+.contact-panel a {
+  color: var(--gold-bright);
+  text-decoration: none;
+}
+
+.floating-book {
+  position: fixed;
+  right: 1.2rem;
+  bottom: 1.2rem;
+  z-index: 1001;
+  text-decoration: none;
+  color: #16120b;
+  background: linear-gradient(135deg, #ad8855, #e0c797);
+  border-radius: 999px;
+  padding: 0.78rem 1.05rem;
+  font-weight: 700;
+  box-shadow: 0 15px 28px rgba(0, 0, 0, 0.35);
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 6, 9, 0.84);
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+  z-index: 1200;
+}
+
+.lightbox.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.lightbox img {
+  max-width: min(92vw, 1200px);
+  max-height: 84vh;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(18, 18, 20, 0.65);
+  color: #fff;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  background: rgba(18, 18, 20, 0.66);
+  color: #fff;
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+.lightbox-prev {
+  left: 1rem;
+}
+
+.lightbox-next {
+  right: 1rem;
+}
+
+.footer {
+  margin-top: 4rem;
+  border-top: 1px solid var(--line);
+}
+
+.footer-content {
+  min-height: 76px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--muted);
+}
+
+.footer-content a {
+  color: var(--gold-bright);
+  text-decoration: none;
+}
+
+.rooms-hero {
+  min-height: 58vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.rooms-hero-bg,
+.rooms-hero-overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.rooms-hero-bg {
+  background: url("https://www.trevisohotel.be/wp-content/uploads/banner-chambres.jpg") center/cover no-repeat;
+  transform: scale(1.05);
+}
+
+.room-jacuzzi-hero .rooms-hero-bg {
+  background: url("https://www.trevisohotel.be/wp-content/uploads/Jacuzzi-2-1.jpg") center/cover no-repeat;
+}
+
+.room-privilege-hero .rooms-hero-bg {
+  background: url("https://www.trevisohotel.be/wp-content/uploads/DSC_8576.jpg") center/cover no-repeat;
+}
+
+.room-boudoir-hero .rooms-hero-bg {
+  background: url("https://www.trevisohotel.be/wp-content/uploads/C7D3215F-AE39-4C09-A085-0EDAFC7D4261_1_201_a-1024x690.jpeg") center/cover no-repeat;
+}
+
+.rooms-hero-overlay {
+  background: linear-gradient(90deg, rgba(8, 10, 13, 0.86), rgba(8, 10, 13, 0.42) 60%, rgba(8, 10, 13, 0.82));
+}
+
+.rooms-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 780px;
+  padding-block: 4rem;
+}
+
+.rates-page {
+  max-width: 900px;
+}
+
+.section-divider {
+  height: 1px;
+  width: 180px;
+  margin: 0.2rem 0 1.4rem;
+  background: linear-gradient(90deg, transparent, rgba(183, 147, 95, 0.95), transparent);
+}
+
+.rate-block {
+  margin-top: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.rate-block::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(183, 147, 95, 0.9), rgba(183, 147, 95, 0.2));
+}
+
+.rate-block h3 {
+  font-size: clamp(1.45rem, 1.9vw, 1.8rem);
+  color: var(--gold-bright);
+  letter-spacing: 0.02em;
+}
+
+.rate-alert {
+  color: #ff6262;
+}
+
+.premium-grid .room-tile {
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+}
+
+.premium-panel {
+  position: relative;
+  overflow: hidden;
+}
+
+.premium-panel::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(183, 147, 95, 0.9), rgba(183, 147, 95, 0.2));
+}
+
+.contact-panel ul {
+  margin: 0.4rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.parking-grid {
+  margin-top: 0.85rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.parking-map {
+  width: 100%;
+  height: 250px;
+  border: 0;
+  border-radius: 12px;
+  margin-top: 0.55rem;
+}
+
+.availability-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.privilege-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 0 0 1rem;
+}
+
+.filter-chip {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 0.45rem 0.85rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.filter-chip.is-active {
+  border-color: rgba(183, 147, 95, 0.7);
+  background: rgba(183, 147, 95, 0.2);
+  color: var(--gold-bright);
+}
+
+[data-filter-item].is-hidden {
+  display: none;
+}
+
+.room-details-trigger {
+  margin-top: 0.8rem;
+}
+
+.room-details-wrap {
+  margin-top: 1.4rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.room-detail-panel {
+  display: none;
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  padding: 1rem 1.1rem;
+}
+
+.room-detail-panel.open {
+  display: block;
+}
+
+.room-detail-panel ul {
+  margin: 0.3rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(34px);
+  transition: opacity 0.85s ease, transform 0.85s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.micro-lift {
+  transition: transform 0.32s ease, box-shadow 0.32s ease;
+}
+
+.micro-lift:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.28);
+}
+
+@media (max-width: 1060px) {
+  .nav {
+    grid-template-columns: auto auto auto;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 86px;
+    right: 1rem;
+    min-width: 220px;
+    flex-direction: column;
+    align-items: flex-start;
+    background: #0f1118;
+    padding: 0.9rem;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    display: none;
+    background: rgba(15, 17, 24, 0.95);
+    gap: 0.2rem;
+  }
+
+  .nav-links a {
+    width: 100%;
+    padding: 0.55rem 0.7rem;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--text);
+    padding: 0.45rem 0.75rem;
+    border-radius: 999px;
+  }
+}
+
+@media (max-width: 900px) {
+  .rooms-grid,
+  .feature-grid,
+  .pricing-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .availability-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gallery-item:nth-child(1),
+  .gallery-item:nth-child(4) {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+
+  .parking-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding-block: 4.2rem 0.8rem;
+  }
+
+  .rooms-hero {
+    min-height: 48vh;
+  }
+
+  .rooms-hero-content {
+    padding-block: 3rem 2.5rem;
+  }
+
+  .rooms-hero-content p {
+    font-size: 0.95rem;
+  }
+
+  .rates-page {
+    max-width: 100%;
+  }
+
+  .glass-card,
+  .pricing-card,
+  .contact-panel {
+    padding: 1rem 0.9rem;
+    border-radius: 14px;
+  }
+
+  .rate-block {
+    margin-top: 0.8rem;
+  }
+
+  .rate-block h3 {
+    font-size: 1.35rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .section-divider {
+    width: 120px;
+    margin-bottom: 1rem;
+  }
+
+  .hero-actions {
+    gap: 0.65rem;
+  }
+
+  .btn {
+    width: 100%;
+    text-align: center;
+    padding: 0.78rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .floating-book {
+    right: 0.8rem;
+    bottom: 0.8rem;
+    padding: 0.72rem 0.95rem;
+    font-size: 0.88rem;
+  }
+
+  .footer-content {
+    min-height: auto;
+    padding-block: 0.85rem;
+    gap: 0.65rem;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hotel-story-card p {
+    font-size: 1.22rem;
+    line-height: 1.5;
+  }
+}
+
+@media (max-width: 560px) {
+  .nav {
+    min-height: 78px;
+    gap: 0.8rem;
+  }
+
+  .brand-logo {
+    height: 48px;
+    max-width: 150px;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 8.5vw, 2.6rem);
+  }
+
+  h2 {
+    font-size: clamp(1.55rem, 6.6vw, 2rem);
+  }
+
+  .eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+  }
+
+  .gallery-grid {
+    gap: 0.6rem;
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-item {
+    min-height: 190px;
+    border-radius: 12px;
+  }
+
+  .privilege-filters {
+    gap: 0.4rem;
+  }
+
+  .filter-chip {
+    padding: 0.38rem 0.7rem;
+    font-size: 0.84rem;
+  }
+}
+
+@media (max-width: 320px) {
+  :root {
+    --shell: min(1180px, calc(100% - 1rem));
+  }
+
+  .nav {
+    min-height: 72px;
+    gap: 0.55rem;
+  }
+
+  .nav-toggle {
+    padding: 0.35rem 0.58rem;
+    font-size: 0.78rem;
+  }
+
+  .brand-logo {
+    height: 42px;
+    max-width: 128px;
+  }
+
+  .section {
+    padding-block: 3.2rem 0.6rem;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+  }
+
+  h2 {
+    font-size: 1.45rem;
+  }
+
+  h3 {
+    font-size: 1.18rem;
+  }
+
+  .btn {
+    padding: 0.68rem 0.82rem;
+    font-size: 0.84rem;
+  }
+
+  .rooms-hero-content {
+    padding-block: 2.2rem 2rem;
+  }
+
+  .glass-card,
+  .pricing-card,
+  .contact-panel {
+    padding: 0.85rem 0.75rem;
+  }
+
+  .room-content {
+    padding: 0.82rem;
+  }
+
+  .gallery-item {
+    min-height: 160px;
+  }
+
+  .lightbox img {
+    max-width: 94vw;
+    max-height: 72vh;
+  }
+
+  .lightbox-nav {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+  }
+
+  .floating-book {
+    right: 0.55rem;
+    bottom: 0.55rem;
+    padding: 0.62rem 0.82rem;
+    font-size: 0.8rem;
+  }
+}
